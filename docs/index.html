@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much capacity does a ride offer? · Artem Tsygantsov</title><meta name="description" content="The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.">
+<style>
+:root{color-scheme:light dark;--bg:#faf9f5;--fg:#202421;--sub:#525d58;--rule:#cdd2ca;--ink:#096955;--wash:#eaf0e9}
+@media(prefers-color-scheme:dark){:root{--bg:#151917;--fg:#edf0e9;--sub:#b5c0b8;--rule:#414a45;--ink:#87dbc2;--wash:#222e29}}
+*{box-sizing:border-box}body{margin:auto;width:min(92%,780px);background:var(--bg);color:var(--fg);font:19px/1.6 Georgia,serif;padding:0 5px 60px}
+nav,footer,small,label,button,dt,output,summary{font:15px/1.45 system-ui,sans-serif}nav,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--rule)}
+a{color:var(--ink);text-underline-offset:4px}nav a{text-decoration:none}nav a:first-child{color:var(--fg);font-weight:650}
+header{margin-top:64px}small,dt{color:var(--sub)}header small{letter-spacing:.12em;text-transform:uppercase;font-size:12px}h1,h2{font-weight:400;line-height:1.09;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(40px,7vw,65px);margin:15px 0 20px}header p{font-size:22px;color:var(--sub)}h2{margin:46px 0 14px;font-size:33px}p{max-width:66ch}
+dl{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:22px 0;gap:12px}dd{font-size:clamp(26px,5vw,42px);margin:0;color:var(--ink);font-variant-numeric:tabular-nums}
+form{background:var(--wash);padding:clamp(16px,4vw,30px);border-radius:6px}label{display:block;margin:0 0 14px}b{float:right}input{width:100%;accent-color:var(--ink);display:block;margin:8px 0}button{background:transparent;color:var(--ink);border:1px solid var(--ink);padding:7px 14px;border-radius:4px;cursor:pointer}output{display:block;border-top:1px solid var(--rule);padding:16px 0;font-size:19px;font-weight:600;color:var(--ink)}footer{border-top:1px solid var(--rule);margin-top:42px}summary{cursor:pointer}code{font-size:.85em;overflow-wrap:anywhere}progress{width:100%;accent-color:var(--ink)}@media(max-width:490px){dt{font-size:12px}header{margin-top:34px}body{font-size:17px}}
+</style></head><body><nav><a href="https://tsygantsov.ru">Artem Tsygantsov</a><a href="https://tsygantsov.ru/research">Research</a><a href="https://github.com/danlikendy/spring_project">GitHub ↗</a></nav>
+<main><header><small>Engineering notes · Spring Boot</small><h1>How much capacity does a ride offer?</h1><p>The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.</p></header>
+<dl><div><dt>Service</dt><dd>Spring</dd></div><div><dt>Storage</dt><dd>H2</dd></div><div><dt>Port</dt><dd>8080</dd></div></dl>
+<h2>Define a complete cycle</h2><p>Count the time needed to board, run and unload. Divide available minutes by the full cycle duration and round down. Multiplying by available seats gives an idealized hourly upper bound.</p>
+<h2>Estimate capacity</h2><p>Assume every complete cycle starts with all seats occupied.</p>
+<form id="lab"><div id="inputs"></div><output aria-live="polite" id="result"></output><button type="reset">Reset inputs</button></form>
+<small>All calculations run in your browser. Inputs stay on this device.</small>
+<h2>What the result can tell us</h2><p>This illustrative calculation is separate from the catalog application. It does not model queues or operating constraints.</p>
+</main><footer><a href="https://github.com/danlikendy/spring_project/blob/main/README.md">Methods &amp; reproduction</a><a href="https://github.com/danlikendy/spring_project/tree/main/docs">Page source</a></footer>
+<script>
+const fields=[["Seats",1,60,16],["Cycle minutes",1,30,6],["Downtime minutes",0,60,10]];
+const form=document.querySelector('#lab');
+const inputs=fields.map(([name,min,max,value,step=1])=>{
+  const label=document.createElement('label'), input=document.createElement('input'), number=document.createElement('b');
+  Object.assign(input,{type:'range',min,max,step,defaultValue:value});
+  input.setAttribute('aria-label',name);
+  label.append(name,number,input);
+  document.querySelector('#inputs').append(label);
+  return input;
+});
+function render(){
+  const values=inputs.map(input=>{
+    input.previousElementSibling.textContent=input.value;
+    return Number(input.value);
+  });
+  document.querySelector('#result').textContent=calculate(values);
+}
+const calculate=([s,m,d])=>Math.floor((60-d)/m)*s+' seats per hour';
+form.oninput=render;
+form.onreset=()=>requestAnimationFrame(render);
+render();
+</script></body></html> 
