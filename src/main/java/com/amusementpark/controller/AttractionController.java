@@ -43,31 +43,8 @@ public class AttractionController {
         }
         
         if (sortBy != null && !sortBy.isEmpty()) {
-            final String finalSortBy = sortBy;
-            final String finalSortDir = sortDir;
             attractions = attractions.stream()
-                .sorted((a1, a2) -> {
-                    int result = 0;
-                    switch (finalSortBy) {
-                        case "name":
-                            result = a1.getName().compareToIgnoreCase(a2.getName());
-                            break;
-                        case "type":
-                            result = a1.getType().compareToIgnoreCase(a2.getType());
-                            break;
-                        case "status":
-                            String s1 = a1.getStatus() != null ? a1.getStatus() : "";
-                            String s2 = a2.getStatus() != null ? a2.getStatus() : "";
-                            result = s1.compareToIgnoreCase(s2);
-                            break;
-                        case "capacity":
-                            result = a1.getCapacity().compareTo(a2.getCapacity());
-                            break;
-                        default:
-                            result = a1.getId().compareTo(a2.getId());
-                    }
-                    return finalSortDir.equalsIgnoreCase("desc") ? -result : result;
-                })
+                .sorted(AttractionOrder.by(sortBy, sortDir))
                 .toList();
         }
         
