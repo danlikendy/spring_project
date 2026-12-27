@@ -1,6 +1,6 @@
 # Информационно-справочная система парка развлечений
 
-[Interactive study](https://danlikendy.github.io/spring_project/) · The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.
+[Interactive study](https://danlikendy.github.io/spring-project/) · The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.
 
 This illustrative calculation is separate from the catalog application. It does not model queues or operating constraints.
 
