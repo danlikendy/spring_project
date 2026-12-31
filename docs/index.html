@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How much capacity does a ride offer? · Artem Tsygantsov</title><meta name="description" content="The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.">
-<meta name="color-scheme" content="light">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Park Information System · Spring Boot</title>
 <style>
+
 :root{color-scheme:only light;background:#fff;color:#161616;--rule:#e2e2e2;--muted:#575757}
 *{box-sizing:border-box}
 body{max-width:760px;margin:0 auto;background:#fff;font:19px/1.6 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
@@ -24,52 +24,34 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-bl
 dt,small{font-size:.8rem;line-height:1.55;color:var(--muted)}
 dd{font-size:clamp(1.35rem,3.5vw,1.85rem);letter-spacing:-.025em;font-weight:400;margin:3px 0 0}
 dd,b,output{font-variant-numeric:tabular-nums}
-form{margin:18px 0 10px;padding:22px 24px;border:1px solid #d8d8d8;border-radius:8px}
-label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:.875rem;font-weight:500;margin-bottom:12px}
-b{font-weight:600}
-input,progress{grid-column:1/-1;min-width:0;width:100%;margin:0;accent-color:#161616}
-input{height:28px;cursor:pointer}
-progress{height:10px}
-button{font:500 .8125rem system-ui,sans-serif;padding:10px 16px;background:#fff;color:#161616;border:1px solid #aaa;border-radius:5px;cursor:pointer}
-button:hover{background:#f5f5f5;border-color:#161616}
-output{display:block;border-top:1px solid var(--rule);padding:16px 0;font-size:1.06rem;font-weight:600}
-summary{cursor:pointer}code{font-size:.85em}
-footer{border-top:1px solid var(--rule);padding:12px 14px 32px}
-footer span{margin-left:auto;color:var(--muted);font-weight:400;padding:10px}
-@media(max-width:600px){
-main{padding:36px 18px 24px}body{font-size:17px}
-dl{display:block;padding:10px 0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0}dd{font-size:1.05rem;margin:0;text-align:right}
-form{padding:16px}input{height:36px}footer{padding-inline:8px}footer span{margin:0;width:100%}
-}
+table{width:100%;border-collapse:collapse;font: .88rem/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:24px 0}
+th,td{text-align:left;border-bottom:1px solid var(--rule);padding:12px 5px}
+th{font-weight:500}thead th,caption{color:#555}
+caption{text-align:left;font-size:.8rem;padding-bottom:6px}
+figure{margin:26px 0}
+figcaption{font: .82rem/1.55 system-ui,sans-serif;color:#555;margin:14px 0}
+footer{border-top:1px solid var(--rule);padding:14px 14px 28px}
+footer span{margin-left:auto;color:#555}
+code{font-size:.85em}pre{white-space:pre-wrap;background:#f7f7f5;padding:18px;line-height:1.45;font-size:1rem}
+@media(max-width:560px){main{padding:34px 16px}body{font-size:17px}table{font-size:.74rem}th,td{padding:10px 2px}footer span{margin:10px}dd{font-size:1.4rem}}
 </style></head><body>
-<main id="study"><header><small>Engineering notes · Spring Boot</small><h1>How much capacity does a ride offer?</h1><p>The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.</p></header>
-<dl><div><dt>Service</dt><dd>Spring</dd></div><div><dt>Storage</dt><dd>H2</dd></div><div><dt>Port</dt><dd>8080</dd></div></dl>
-<h2>Define a complete cycle</h2><p>Count the time needed to board, run and unload. Divide available minutes by the full cycle duration and round down. Multiplying by available seats gives an idealized hourly upper bound.</p>
-<h2>Estimate capacity</h2><p>Assume every complete cycle starts with all seats occupied.</p>
-<form id="lab"><div id="inputs"></div><output aria-live="polite" id="result"></output><button type="reset">Reset inputs</button></form>
-<small>All calculations run in your browser. Inputs stay on this device.</small>
-<h2>Interpretation and limits</h2><p>This illustrative calculation is separate from the catalog application. It does not model queues or operating constraints.</p>
-</main><footer><a href="https://danlikendy.github.io/danlikendy/">All studies</a><a href="https://github.com/danlikendy/spring-project#readme">Project README</a><a href="https://github.com/danlikendy/spring-project/blob/main/docs/index.html">Page source</a><span>© 2026 Artem Tsygantsov</span></footer>
-<script>
-const fields=[["Seats",1,60,16],["Cycle minutes",1,30,6],["Downtime minutes",0,60,10]];
-const form=document.querySelector('#lab');
-const inputs=fields.map(([name,min,max,value,step=1])=>{
-  const label=document.createElement('label'), input=document.createElement('input'), number=document.createElement('b');
-  Object.assign(input,{type:'range',min,max,step,defaultValue:value});
-  input.setAttribute('aria-label',name);
-  label.append(name,number,input);
-  document.querySelector('#inputs').append(label);
-  return input;
-});
-function render(){
-  const values=inputs.map(input=>{
-    input.previousElementSibling.textContent=input.value;
-    return Number(input.value);
-  });
-  document.querySelector('#result').textContent=calculate(values);
-}
-const calculate=([s,m,d])=>Math.floor((60-d)/m)*s+' seats per hour';
-form.oninput=render;
-form.onreset=()=>requestAnimationFrame(render);
-render();
-</script></body></html> 
+<main><header><small>Park Information System · Spring Boot</small><h1>How does a park catalogue become a status report?</h1><p>The catalogue shows which rides match a search. The report shows how the whole park is operating. Filtering the catalogue should never change the denominator in the report.</p></header>
+<dl><div><dt>Seed rides</dt><dd>12</dd></div><div><dt>Operating</dt><dd>11</dd></div><div><dt>In maintenance</dt><dd>1</dd></div></dl>
+<h2>Follow a search through the application</h2>
+<p>Choose the water category and sort by capacity, largest first. The two matching rides in the example database have capacities of 200 and 16. These figures tell us nothing about current attendance or hourly throughput.</p>
+<table><thead><tr><th>Layer</th><th>Responsibility</th></tr></thead><tbody>
+<tr><th>Spring MVC</th><td>AttractionController receives the filters and sort direction.</td></tr>
+<tr><th>Service</th><td>AttractionService turns blank filters into missing parameters.</td></tr>
+<tr><th>Spring Data JPA</th><td>The query matches type and status exactly. Name and location support case-insensitive partial matches.</td></tr>
+<tr><th>Thymeleaf</th><td>The view receives the sorted rows. Ties use the record ID and missing capacities come last.</td></tr></tbody></table>
+<h2>Why a fourth status matters</h2>
+<p>Imagine a four-ride park with one ride operating, one in maintenance, one closed and one undergoing tests. The previous calculation assigned the unaccounted share to the first populated category. It displayed 50% operating even though only one ride was open.</p>
+<table><caption>Synthetic regression case · four rides</caption><thead><tr><th>Status</th><th>Count</th><th>Previous</th><th>Corrected</th></tr></thead><tbody>
+<tr><th>Operating</th><td>1</td><td>50%</td><td>25%</td></tr>
+<tr><th>Maintenance</th><td>1</td><td>25%</td><td>25%</td></tr>
+<tr><th>Closed</th><td>1</td><td>25%</td><td>25%</td></tr>
+<tr><th>Other</th><td>1</td><td>Omitted</td><td>25%</td></tr></tbody></table>
+<p>The controller now counts all categories in one pass over the same list. Unrecognized statuses remain visible. The type breakdown also includes newly added categories. An empty catalogue produces zero counts.</p>
+<h2>How to verify it</h2>
+<p>The <a href="https://github.com/danlikendy/spring-project/tree/main/src/test/java/com/amusementpark/controller">three Java checks</a> exercise ordering, the four-ride example and the search query against the seeded H2 database. Browser login and form submission require separate testing.</p>
+</main><footer><a href="https://danlikendy.github.io/danlikendy/">All studies</a><a href="https://github.com/danlikendy/spring-project#readme">README</a><a href="https://github.com/danlikendy/spring-project/blob/main/src/main/java/com/amusementpark/controller/StatisticsController.java">Source code</a></footer></body></html>

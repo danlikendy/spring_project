@@ -1,91 +1,32 @@
-# Информационно-справочная система парка развлечений
+# Park Information System
 
-[Interactive study](https://danlikendy.github.io/spring-project/) · The Spring Boot project maintains a catalog of amusement park attractions. This companion example explores a scheduling question for a catalog entry.
+[Catalogue and status report](https://danlikendy.github.io/spring-project/) · [Java checks](src/test/java/com/amusementpark/controller) · [License](LICENSE)
 
-This illustrative calculation is separate from the catalog application. It does not model queues or operating constraints.
+A Spring Boot MVC application for browsing and maintaining an amusement park catalogue. The original Russian templates retain their existing credits. The English case study covers the search path and a status accounting fix.
 
-Веб-приложение на Spring Boot для управления информацией об аттракционах парка развлечений
+## Local setup
 
-## Скриншоты
+Use JDK 17 and Maven 3.9. Run `mvn spring-boot:run` and open [the local application](http://127.0.0.1:8080). Register an ordinary account. Data lives in an in-memory H2 database seeded at startup and disappears when the process stops.
 
-### Справочник аттракционов (часть 1)
-![Справочник аттракционов](screenshots/attractions-list-1.png)
+The server binds to loopback. The H2 console is disabled and Spring Security applies CSRF protection. An administrator is created only when PARK_ADMIN_PASSWORD is set before launch with at least 16 characters. Use a unique secret outside version control. Do not reuse earlier demonstration credentials.
 
-### Справочник аттракционов (часть 2)
-![Справочник аттракционов](screenshots/attractions-list-2.png)
+## Request flow
 
-### Страница входа
-![Страница входа](screenshots/login.png)
+- Signed-in users can search, add and edit attractions. Deletion requires the administrator role.
+- The catalogue supports name, location, type and status filters. Missing sort keys go last.
+- Statistics use the full catalogue and display unknown statuses separately. The demo loads all rows into memory, which limits its use for large catalogues.
 
-### Страница регистрации
-![Страница регистрации](screenshots/register.png)
+## Run the checks
 
-### Статистика
-![Статистика](screenshots/statistics.png)
+These are standalone Java entry points. In a POSIX shell with the Maven dependency plugin available, run the following from the repository root.
 
-### H2 Console - Экран входа
-![H2 Console Login](screenshots/h2-console-login.png)
+```sh
+mvn test-compile dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
+CP="target/test-classes:target/classes:$(cat target/classpath.txt)"
+for check in OrderCheck StatisticsCheck CatalogCheck
+do
+  java -cp "$CP" "com.amusementpark.controller.$check" || exit 1
+done
+```
 
-### H2 Console - Интерфейс
-![H2 Console Interface](screenshots/h2-console-interface.png)
-
-## Требования
-
-- Java 17 или выше
-- Maven 3.6 или выше
-
-## Установка и запуск
-
-### Windows
-
-1. Установите Java 17:
-   ```cmd
-   winget install -e --id Microsoft.OpenJDK.17
-   ```
-
-2. Установите Maven или используйте Maven Wrapper (если есть)
-
-3. Установите Maven (если не установлен):
-   - Скачайте с https://maven.apache.org/download.cgi
-   - Распакуйте и добавьте в PATH
-
-4. Запустите приложение:
-
-   **Автоматический запуск (рекомендуется):**
-   ```cmd
-   run.bat
-   ```
-   Скрипт автоматически найдет Java и запустит приложение
-
-   **Или вручную:**
-   ```cmd
-   mvn spring-boot:run
-   ```
-
-### Linux/Mac
-
-1. Установите Java 17 и Maven
-
-2. Запустите приложение:
-   ```bash
-   mvn spring-boot:run
-   ```
-
-## Доступ к приложению
-
-После запуска приложение будет доступно по адресу:
-- **http://localhost:8080/attractions**
-
-H2 Console (для разработки):
-- **http://localhost:8080/h2-console**
-- JDBC URL: `jdbc:h2:mem:parkdb`
-- Username: `sa`
-- Password: (оставьте пустым)
-
-## Функциональность
-
-- Просмотр всех аттракционов
-- Добавление нового аттракциона
-- Редактирование (клик на строку в таблице)
-- Удаление (кнопка в форме редактирования)
-- Валидация данных
+CatalogCheck starts Spring Data JPA without an HTTP listener. It verifies two water rides ordered by capacity, then checks the full report against the 12 seeded rows. StatisticsCheck uses a separate four-row fixture. These checks do not simulate a signed-in browser.
