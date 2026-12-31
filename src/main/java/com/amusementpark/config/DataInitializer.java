@@ -37,10 +37,11 @@ public class DataInitializer implements CommandLineRunner {
             roleRepository.save(adminRole);
         }
 
-        if (!userRepository.existsByUsername("admin")) {
+        String secret = System.getenv("PARK_ADMIN_PASSWORD");
+        if (secret != null && secret.length() >= 16 && !userRepository.existsByUsername("admin")) {
             User admin = new User();
             admin.setUsername("admin");
-            admin.setPassword(passwordEncoder.encode("admin"));
+            admin.setPassword(passwordEncoder.encode(secret));
             admin.setEmail("admin@park.ru");
             admin.setEnabled(true);
 
@@ -53,4 +54,3 @@ public class DataInitializer implements CommandLineRunner {
         }
     }
 }
-

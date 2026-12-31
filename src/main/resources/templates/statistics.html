@@ -83,6 +83,8 @@
                                 <span>Работает: <strong th:text="${workingCount}"></strong></span>
                                 <span>На ремонте: <strong th:text="${maintenanceCount}"></strong></span>
                                 <span>Закрыто: <strong th:text="${closedCount}"></strong></span>
+                            <span th:if="${otherCount > 0}">Другой статус: <strong th:text="${otherCount}"></strong>
+                                (<span th:text="${#numbers.formatDecimal(otherPercentage, 1, 1)} + '%'"></span>)</span>
                             </div>
                         </div>
                     </div>
@@ -125,4 +127,3 @@
     </script>
 </body>
 </html>
-
